@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generatore di Piani di Allenamento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .loader {
+            border-top-color: #3498db;
+            -webkit-animation: spinner 1.5s linear infinite;
+            animation: spinner 1.5s linear infinite;
+        }
+        @-webkit-keyframes spinner {
+            0% { -webkit-transform: rotate(0deg); }
+            100% { -webkit-transform: rotate(360deg); }
+        }
+        @keyframes spinner {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-cyan-700">Il Tuo Personal Trainer AI</h1>
+            <p class="mt-2 text-lg text-slate-600">Crea un piano di allenamento su misura per te.</p>
+        </header>
+        <main id="form-section" class="bg-white p-6 md:p-8 rounded-2xl shadow-lg transition-all">
+            <form id="workout-form">
+                <h2 class="text-2xl font-semibold mb-6 text-slate-700 border-b pb-3">Parlaci di te</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="age" class="block text-sm font-medium text-slate-600 mb-1">Età</label>
+                        <input type="number" id="age" name="age" required class="w-full p-3 bg-slate-100 border border-slate-200 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:outline-none" placeholder="Es. 28">
+                    </div>
+                    <div>
+                        <label for="gender" class="block text-sm font-medium text-slate-600 mb-1">Sesso</label>
+                        <select id="gender" name="gender" required class="w-full p-3 bg-slate-100 border border-slate-200 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:outline-none">
+                            <option value="uomo">Uomo</option>
+                            <option value="donna">Donna</option>
+                            <option value="altro">Altro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="height" class="block text-sm font-medium text-slate-600 mb-1">Altezza (cm)</label>
+                        <input type="number" id="height" name="height" required class="w-full p-3 bg-slate-100 border border-slate-200 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:outline-none" placeholder="Es. 175">
+                    </div>
+                    <div>
+                        <label for="weight" class="block text-sm font-medium text-slate-600 mb-1">Peso (kg)</label>
+                        <input type="number" id="weight" name="weight" required class="w-full p-3 bg-slate-100 border border-slate-200 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:outline-none" placeholder="Es. 70">
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-xl font-semibold text-slate-700 mb-3">Qual è il tuo obiettivo?</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <label class="p-4 bg-slate-100 rounded-lg text-center cursor-pointer has-[:checked]:bg-cyan-100 has-[:checked]:ring-2 has-[:checked]:ring-cyan-500 transition-all">
+                            <input type="radio" name="goal" value="mantenere il peso" class="sr-only" checked>
+                            <span class="text-2xl">⚖️</span>
+                            <span class="block mt-1 font-medium text-slate-700">Mantenimento</span>
+                        </label>
+                        <label class="p-4 bg-slate-100 rounded-lg text-center cursor-pointer has-[:checked]:bg-cyan-100 has-[:checked]:ring-2 has-[:checked]:ring-cyan-500 transition-all">
+                            <input type="radio" name="goal" value="potenziare il fisico" class="sr-only">
+                            <span class="text-2xl">💪</span>
+                            <span class="block mt-1 font-medium text-slate-700">Potenziamento</span>
+                        </label>
+                        <label class="p-4 bg-slate-100 rounded-lg text-center cursor-pointer has-[:checked]:bg-cyan-100 has-[:checked]:ring-2 has-[:checked]:ring-cyan-500 transition-all">
+                            <input type="radio" name="goal" value="dimagrire" class="sr-only">
+                            <span class="text-2xl">🏃</span>
+                            <span class="block mt-1 font-medium text-slate-700">Dimagrimento</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label for="training-days" class="block text-sm font-medium text-slate-600 mb-1">Quanti giorni a settimana vuoi allenarti?</label>
+                    <select id="training-days" name="training-days" required class="w-full p-3 bg-slate-100 border border-slate-200 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:outline-none">
+                        <option value="3">3 giorni</option>
+                        <option value="4" selected>4 giorni</option>
+                        <option value="5">5 giorni</option>
+                    </select>
+                </div>
+                <div class="mb-8">
+                    <label for="equipment" class="block text-sm font-medium text-slate-600 mb-1">Attrezzatura a disposizione (opzionale)</label>
+                    <input type="text" id="equipment" name="equipment" class="w-full p-3 bg-slate-100 border border-slate-200 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:outline-none" placeholder="Es. manubri, elastici, panca...">
+                    <p class="text-xs text-slate-500 mt-1">Se non inserisci nulla, creeremo un piano a corpo libero.</p>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="bg-cyan-600 text-white font-bold py-3 px-12 rounded-full hover:bg-cyan-700 transition-transform transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-cyan-300">
+                        Crea il mio piano
+                    </button>
+                </div>
+            </form>
+        </main>
+        <section id="results-section" class="mt-12 hidden">
+            <div id="loading-indicator" class="text-center hidden">
+                <div class="loader ease-linear rounded-full border-8 border-t-8 border-gray-200 h-24 w-24 mx-auto"></div>
+                <p class="mt-4 text-lg text-slate-600">Sto creando il tuo piano personalizzato...</p>
+            </div>
+            <div id="error-message" class="hidden bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-lg mb-6">
+                <p class="font-bold">Oops! Qualcosa è andato storto.</p>
+                <p id="error-text"></p>
+            </div>
+            <div id="plan-output"></div>
+            <div class="text-center mt-8">
+                <button id="reset-button" class="bg-slate-600 text-white font-bold py-3 px-8 rounded-full hover:bg-slate-700 transition-all">Crea un nuovo piano</button>
+            </div>
+        </section>
+    </div>
+    <script src="main.js" type="module"></script>
+</body>
+</html>
